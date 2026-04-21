@@ -21,6 +21,17 @@ tar -xzf attachmentav.tar.gz
 sudo mv attachmentav-*/attachmentav /usr/local/bin/
 ```
 
+#### macOS: Gatekeeper
+
+macOS quarantines binaries downloaded from the internet. On the first run
+you'll see: _"Apple could not verify 'attachmentav' is free of malware..."_
+The release binaries are not yet signed and notarized; until then, clear the
+quarantine attribute after extracting:
+
+```sh
+xattr -d com.apple.quarantine /path/to/attachmentav
+```
+
 ### From source
 
 Requires a stable Rust toolchain.
