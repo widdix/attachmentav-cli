@@ -1,0 +1,23 @@
+[package]
+name = "attachmentav"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Command-line client for the attachmentAV malware scanning API"
+repository = "https://github.com/widdix/attachmentav-cli"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+mockito = "1"
+tempfile = "3"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
