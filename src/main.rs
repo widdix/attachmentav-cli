@@ -7,7 +7,7 @@ use anyhow::{Context, Result, anyhow, bail};
 use clap::{Parser, ValueEnum};
 use serde::Deserialize;
 
-const MAX_SYNC_BYTES: u64 = 10 * 1024 * 1024;
+const MAX_SYNC_BYTES: u64 = 25 * 1024 * 1024;
 const API_KEY_ENV: &str = "ATTACHMENTAV_API_KEY";
 const REGION_ENV: &str = "ATTACHMENTAV_REGION";
 const HTTP_TIMEOUT: Duration = Duration::from_secs(90);
@@ -141,7 +141,7 @@ fn read_from_file(path: &Path) -> Result<Vec<u8>> {
         std::fs::metadata(path).with_context(|| format!("cannot stat {}", path.display()))?;
     if meta.len() > MAX_SYNC_BYTES {
         bail!(
-            "{} is {} bytes; attachmentAV sync/binary accepts at most {} bytes (10 MB). \
+            "{} is {} bytes; attachmentAV sync/binary accepts at most {} bytes (25 MB). \
              Large-file support is not implemented in this version.",
             path.display(),
             meta.len(),
@@ -168,7 +168,7 @@ fn read_from_reader<R: Read>(reader: &mut R) -> Result<Vec<u8>> {
         }
         if (buf.len() as u64) + (n as u64) > MAX_SYNC_BYTES {
             bail!(
-                "input exceeds {} bytes (10 MB); attachmentAV sync/binary accepts at most 10 MB. \
+                "input exceeds {} bytes (25 MB); attachmentAV sync/binary accepts at most 25 MB. \
                  Large-file support is not implemented in this version.",
                 MAX_SYNC_BYTES
             );
@@ -268,18 +268,18 @@ mod tests {
     }
 
     #[test]
-    fn rejects_file_larger_than_10mb() {
+    fn rejects_file_larger_than_25mb() {
         let tmp = tempfile::NamedTempFile::new().unwrap();
         tmp.as_file().set_len(MAX_SYNC_BYTES + 1).unwrap();
 
         let err = read_from_file(tmp.path()).unwrap_err();
         let msg = format!("{err:#}");
         assert!(msg.contains("accepts at most"), "unexpected error: {msg}");
-        assert!(msg.contains("10 MB"), "unexpected error: {msg}");
+        assert!(msg.contains("25 MB"), "unexpected error: {msg}");
     }
 
     #[test]
-    fn rejects_reader_larger_than_10mb() {
+    fn rejects_reader_larger_than_25mb() {
         let mut input = std::io::Read::take(std::io::repeat(0u8), MAX_SYNC_BYTES + 1);
         let err = read_from_reader(&mut input).unwrap_err();
         let msg = format!("{err:#}");

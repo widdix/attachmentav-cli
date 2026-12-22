@@ -103,7 +103,7 @@ Valid values: `eu`, `us`, `canada`, `india`.
 ### Limits
 
 The CLI uses attachmentAV's synchronous `/scan/sync/binary` endpoint, which
-accepts at most **10 MB** per request. Inputs larger than 10 MB are rejected
+accepts at most **25 MB** per request. Inputs larger than 25 MB are rejected
 with a clear error. Support for larger files is planned.
 
 ## Configuration reference
